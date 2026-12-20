@@ -1,0 +1,13 @@
+{
+  "v": 1,
+  "id": "task:128:done",
+  "service": "factory",
+  "kind": "task.done",
+  "severity": "info",
+  "title": "#128 done · PR 70 · 1 repair round · $7.10",
+  "body": "example-api: Add upload retries",
+  "url": "https://github.com/example/example-api/pull/70",
+  "fields": { "project": "example-api", "task": 128, "pull_request": 70, "branch": "factory/128-upload-retries", "repair_rounds": 1, "cost_usd": 7.10 },
+  "group": "task:128",
+  "occurred_at": "2026-01-15T11:20:00+13:00"
+}

@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "stats.v1.json",
+  "title": "Stats response",
+  "description": "What a service returns from GET /stats. Each stat describes itself, so a reader can display it without knowing the service. Receivers must ignore fields they do not recognise.",
+  "type": "object",
+  "required": ["v", "service", "contract_version", "generated_at", "stats"],
+  "additionalProperties": true,
+  "properties": {
+    "v": {
+      "description": "Contract major version.",
+      "const": 1
+    },
+    "service": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$",
+      "maxLength": 64
+    },
+    "contract_version": {
+      "description": "The contract release this service was built against, for example 0.1.0.",
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "host": {
+      "description": "Machine these stats describe, when they are about a host and not one service.",
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9.-]*$",
+      "maxLength": 64
+    },
+    "generated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "expires_in_seconds": {
+      "description": "For a sender that pushes stats on a timer: how long this report stays fresh. If no newer report arrives in that time, the receiver treats the sender as silent.",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 86400
+    },
+    "stats": {
+      "type": "array",
+      "maxItems": 200,
+      "items": { "$ref": "#/$defs/stat" }
+    }
+  },
+  "$defs": {
+    "stat": {
+      "type": "object",
+      "required": ["name", "label", "value", "kind"],
+      "additionalProperties": true,
+      "properties": {
+        "name": {
+          "description": "Stable identifier, lowercase and dot-separated, for example disk.used_pct. A segment may contain hyphens so it can carry a service name. Rules and dashboards refer to this.",
+          "type": "string",
+          "pattern": "^[a-z0-9_-]+(\\.[a-z0-9_-]+)*$",
+          "maxLength": 100
+        },
+        "label": {
+          "description": "Human-readable name. Safe to change.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "value": {
+          "type": ["number", "string", "boolean"]
+        },
+        "kind": {
+          "description": "gauge: a number that goes up and down. counter: a number that only goes up. state: a word or flag such as healthy.",
+          "enum": ["gauge", "counter", "state"]
+        },
+        "unit": {
+          "description": "Suggested: count, percent, bytes, ms, seconds, per_second. Other values are allowed.",
+          "type": "string",
+          "maxLength": 32
+        },
+        "updated_at": {
+          "description": "When this value was last measured, if different from generated_at.",
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    }
+  }
+}

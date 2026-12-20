@@ -1,0 +1,12 @@
+{
+  "v": 1,
+  "id": "hold:57",
+  "service": "factory",
+  "kind": "usage.limit_reached",
+  "severity": "warn",
+  "state": "open",
+  "title": "Five-hour usage limit reached. Agent stages wait.",
+  "fields": { "window": "five_hour", "resumes_at": "2026-01-15T03:00:00Z" },
+  "dedupe_key": "hold:57",
+  "occurred_at": "2026-01-15T13:10:00+13:00"
+}

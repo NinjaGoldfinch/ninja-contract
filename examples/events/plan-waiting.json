@@ -1,0 +1,16 @@
+{
+  "v": 1,
+  "id": "gate:301",
+  "service": "factory",
+  "kind": "plan.waiting",
+  "severity": "info",
+  "state": "open",
+  "needs_action": true,
+  "title": "#128 plan waiting for approval · example-api: Add upload retries",
+  "quote": "Retry a failed upload three times with a growing wait, then mark it failed and tell the user.",
+  "url": "https://factory.example.com/tasks/128",
+  "fields": { "project": "example-api", "task": 128, "steps": 6 },
+  "dedupe_key": "gate:301",
+  "group": "task:128",
+  "occurred_at": "2026-01-15T09:30:00+13:00"
+}

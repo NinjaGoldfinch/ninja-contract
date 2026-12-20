@@ -1,0 +1,15 @@
+{
+  "v": 1,
+  "service": "host-agent",
+  "host": "example-host-1",
+  "contract_version": "0.1.0",
+  "generated_at": "2026-01-15T02:30:00Z",
+  "expires_in_seconds": 90,
+  "stats": [
+    { "name": "cpu.load_1m", "label": "CPU load (1 min)", "value": 0.42, "kind": "gauge" },
+    { "name": "mem.used_pct", "label": "Memory used", "value": 47.2, "kind": "gauge", "unit": "percent" },
+    { "name": "disk.root.used_pct", "label": "Disk used (/)", "value": 61.5, "kind": "gauge", "unit": "percent" },
+    { "name": "unit.example-api.state", "label": "example-api unit", "value": "active", "kind": "state" },
+    { "name": "unit.example-api.restarts", "label": "example-api restarts", "value": 0, "kind": "counter", "unit": "count" }
+  ]
+}

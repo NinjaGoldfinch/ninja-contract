@@ -1,0 +1,10 @@
+{
+  "v": 1,
+  "id": "usage:seven_day:2941:warn:0.8",
+  "service": "factory",
+  "kind": "usage.warning",
+  "severity": "warn",
+  "title": "Weekly usage 82%, past the 80% warning",
+  "fields": { "window": "seven_day", "utilisation_pct": 82, "threshold_pct": 80, "resets_at": "2026-01-18T21:00:00Z" },
+  "occurred_at": "2026-01-15T12:00:00+13:00"
+}

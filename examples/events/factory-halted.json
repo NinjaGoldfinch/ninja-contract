@@ -1,0 +1,13 @@
+{
+  "v": 1,
+  "id": "halt:12:set",
+  "service": "factory",
+  "kind": "factory.halted",
+  "severity": "warn",
+  "state": "open",
+  "title": "The factory is stopped by operator: no stage begins",
+  "body": "Stopped while the database is moved.",
+  "fields": { "by": "operator" },
+  "dedupe_key": "halt:12",
+  "occurred_at": "2026-01-15T14:00:00+13:00"
+}

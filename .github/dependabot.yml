@@ -1,0 +1,23 @@
+version: 2
+updates:
+  # The actions used by the workflows in .github/workflows
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    groups:
+      actions:
+        patterns: ["*"]
+
+  # requirements-dev.txt (the example validator)
+  - package-ecosystem: "pip"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    groups:
+      dev-tools:
+        patterns: ["*"]
+
+  # When the clients are written, add an entry for each:
+  #   package-ecosystem: "cargo", directory: "/clients/rust"
+  #   package-ecosystem: "pip",   directory: "/clients/python"

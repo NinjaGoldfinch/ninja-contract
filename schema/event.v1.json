@@ -1,0 +1,160 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "event.v1.json",
+  "title": "Event",
+  "description": "One thing a service wants a human to know about. Receivers must ignore fields they do not recognise. Every text field is plain text: a receiver must not let any of it trigger a mention, a link preview or formatting.",
+  "type": "object",
+  "required": [
+    "v",
+    "id",
+    "service",
+    "kind",
+    "severity",
+    "title",
+    "occurred_at"
+  ],
+  "additionalProperties": true,
+  "properties": {
+    "v": {
+      "description": "Contract major version.",
+      "const": 1
+    },
+    "id": {
+      "description": "Unique per event. A sender should build it from what happened, for example run:4627:end, so the same event sent twice carries the same id and a receiver drops the repeat. A random UUID also works.",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "service": {
+      "description": "Name of the emitting service, lowercase with hyphens.",
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$",
+      "maxLength": 64
+    },
+    "host": {
+      "description": "Machine the event came from, when that matters.",
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9.-]*$",
+      "maxLength": 64
+    },
+    "kind": {
+      "description": "What happened, lowercase and dot-separated, for example upload.failed.",
+      "type": "string",
+      "pattern": "^[a-z0-9_]+(\\.[a-z0-9_]+)*$",
+      "maxLength": 100
+    },
+    "severity": {
+      "description": "info: for the record. warn: look when convenient. error: something failed. critical: needs attention now.",
+      "enum": [
+        "info",
+        "warn",
+        "error",
+        "critical"
+      ]
+    },
+    "state": {
+      "description": "open starts or continues an incident. resolved closes the open event with the same dedupe_key. Absent means open.",
+      "enum": [
+        "open",
+        "resolved"
+      ]
+    },
+    "needs_action": {
+      "description": "True when work is waiting on a person, whatever the severity. Absent means false.",
+      "type": "boolean"
+    },
+    "title": {
+      "description": "One line a person can read on a lock screen.",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "body": {
+      "description": "Optional longer text.",
+      "type": "string",
+      "maxLength": 4000
+    },
+    "quote": {
+      "description": "Text the sender did not write itself, such as an agent's summary or a reviewer's note. A receiver shows it inert, for example in a code block: no mentions, links or formatting.",
+      "type": "string",
+      "maxLength": 2000
+    },
+    "url": {
+      "description": "Where to look or act.",
+      "type": "string",
+      "format": "uri"
+    },
+    "fields": {
+      "description": "Small structured details shown alongside the message. A key ending in _at holds an RFC 3339 time, which a receiver may show in the reader's own time zone.",
+      "type": "object",
+      "maxProperties": 25,
+      "patternProperties": {
+        "_at$": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "additionalProperties": {
+        "type": [
+          "string",
+          "number",
+          "boolean"
+        ]
+      }
+    },
+    "dedupe_key": {
+      "description": "Events sharing a key are the same ongoing thing. Required to resolve an event later.",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "expires_in_seconds": {
+      "description": "For an open event: how long it stays open without being sent again. If the sender does not repeat it in that time, the receiver closes it by itself. This keeps a lost resolved event from leaving something open for ever. Leave it out for one-off events.",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 604800
+    },
+    "group": {
+      "description": "Events sharing a group are about the same piece of work, for example every event of one task. A destination may show them together. Wider than dedupe_key, which marks one open-then-resolved thing.",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "occurred_at": {
+      "description": "When it happened, RFC 3339 with offset.",
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "state": {
+            "const": "resolved"
+          }
+        },
+        "required": [
+          "state"
+        ]
+      },
+      "then": {
+        "required": [
+          "dedupe_key"
+        ]
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "expires_in_seconds"
+        ]
+      },
+      "then": {
+        "required": [
+          "dedupe_key"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "v": 1,
+  "id": "7a9e5c3b-4f2d-4b1a-8e6c-9d0f1a2b3c06",
+  "service": "example-api",
+  "kind": "deploy.failed",
+  "severity": "error",
+  "title": "Deploy of example-api 1.4.2 failed and was rolled back",
+  "url": "https://ci.example.com/runs/5521",
+  "fields": { "version": "1.4.2", "rolled_back": true },
+  "occurred_at": "2026-01-15T04:50:00Z"
+}

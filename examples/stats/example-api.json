@@ -1,0 +1,13 @@
+{
+  "v": 1,
+  "service": "example-api",
+  "contract_version": "0.1.0",
+  "generated_at": "2026-01-15T02:30:00Z",
+  "stats": [
+    { "name": "health", "label": "Health", "value": "healthy", "kind": "state" },
+    { "name": "http.p90_ms", "label": "Response time (p90)", "value": 84, "kind": "gauge", "unit": "ms" },
+    { "name": "requests.total", "label": "Requests served", "value": 1830221, "kind": "counter", "unit": "count" },
+    { "name": "disk.used_pct", "label": "Disk used", "value": 61.5, "kind": "gauge", "unit": "percent" },
+    { "name": "uploads.failed_today", "label": "Failed uploads today", "value": 2, "kind": "gauge", "unit": "count", "updated_at": "2026-01-15T02:29:30Z" }
+  ]
+}

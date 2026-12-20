@@ -1,0 +1,16 @@
+{
+  "v": 1,
+  "id": "e8f0b1a7-2d1c-4f7e-9c3d-1a2b3c4d5e04",
+  "service": "example-api",
+  "host": "example-host-1",
+  "kind": "service.down",
+  "severity": "critical",
+  "state": "open",
+  "title": "example-api is not answering health checks",
+  "fields": {
+    "failed_checks": 3
+  },
+  "dedupe_key": "service.down:example-api",
+  "expires_in_seconds": 300,
+  "occurred_at": "2026-01-15T02:14:09Z"
+}

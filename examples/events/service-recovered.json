@@ -1,0 +1,15 @@
+{
+  "v": 1,
+  "id": "c4b3a291-88e7-4d6f-a5b4-3c2d1e0f9a05",
+  "service": "example-api",
+  "host": "example-host-1",
+  "kind": "service.recovered",
+  "severity": "info",
+  "state": "resolved",
+  "title": "example-api is answering again",
+  "fields": {
+    "down_seconds": 312
+  },
+  "dedupe_key": "service.down:example-api",
+  "occurred_at": "2026-01-15T02:19:21Z"
+}

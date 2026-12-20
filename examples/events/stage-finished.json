@@ -1,0 +1,11 @@
+{
+  "v": 1,
+  "id": "run:4627:end",
+  "service": "factory",
+  "kind": "stage.finished",
+  "severity": "info",
+  "title": "#128 plan finished · 14 turns · $1.92",
+  "fields": { "project": "example-api", "task": 128, "stage": "plan", "turns": 14, "cost_usd": 1.92 },
+  "group": "task:128",
+  "occurred_at": "2026-01-15T09:29:40+13:00"
+}

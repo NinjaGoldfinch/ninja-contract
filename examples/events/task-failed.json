@@ -1,0 +1,12 @@
+{
+  "v": 1,
+  "id": "task:131:stop:4702:failed",
+  "service": "factory",
+  "kind": "task.failed",
+  "severity": "error",
+  "title": "#131 failed at check: the test command exited with 1",
+  "url": "https://factory.example.com/tasks/131",
+  "fields": { "project": "example-api", "task": 131, "stage": "check", "cost_usd": 2.02 },
+  "group": "task:131",
+  "occurred_at": "2026-01-15T11:05:44+13:00"
+}

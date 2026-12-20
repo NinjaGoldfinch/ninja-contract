@@ -1,0 +1,16 @@
+{
+  "v": 1,
+  "id": "task:128:stop:4648:needs_human",
+  "service": "factory",
+  "kind": "task.needs_human",
+  "severity": "warn",
+  "state": "open",
+  "needs_action": true,
+  "title": "#128 needs a human at review: changes requested, all 2 repair rounds used",
+  "quote": "One finding is still open. The fix is small and is described in the finding.",
+  "url": "https://factory.example.com/tasks/128",
+  "fields": { "project": "example-api", "task": 128, "stage": "review", "pull_request": 70, "cost_usd": 6.66 },
+  "dedupe_key": "task:128:needs_human",
+  "group": "task:128",
+  "occurred_at": "2026-01-15T10:44:16+13:00"
+}
